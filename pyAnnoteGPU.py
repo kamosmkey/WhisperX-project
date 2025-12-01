@@ -2,13 +2,13 @@ import torch
 from pyannote.audio import Pipeline
 import sys
 from pyannote.audio import Audio
-
+import os
 #we control which gpu is used 
 #by setting it's visibility in bash script calling this script
 gpuNum = sys.argv[1]
 FILE_PATH=sys.argv[2]
 OUT_PATH=sys.argv[3]
-AUTH_TOKEN=" "
+AUTH_TOKEN = os.getenv("AUTH_TOKEN")
 device = torch.device(f"cuda:{str(gpuNum)}") 
 #print(device)
 #device = torch.device("cuda:2")
